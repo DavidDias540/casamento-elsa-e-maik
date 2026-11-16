@@ -1,0 +1,22 @@
+# Sistema Operativo / Ficheiros Temporários
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Node / Dependências
+node_modules/
+
+# IDE e Editores
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

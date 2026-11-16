@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elsa & Maik — O Nosso Casamento</title>
+  
+  <!-- SEO & Open Graph (Perfeito para partilha no WhatsApp) -->
+  <meta name="description" content="Celebrem connosco o casamento da Elsa e do Maik no dia 10 de Julho de 2027. Informações sobre a cerimónia em Ribeira de Pena, festa na Quinta da Tojeira e confirmação de presença.">
+  <meta property="og:title" content="Casamento de Elsa & Maik | 10 de Julho de 2027">
+  <meta property="og:description" content="Estamos muito felizes por partilhar este momento convosco. Encontrem aqui todos os detalhes do nosso dia especial e confirmem a vossa presença!">
+  <meta property="og:image" content="assets/images/hero.jpg">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#3d5a45">
+  
+  <!-- Favicon com anéis estilizados -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💍</text></svg>">
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header & Barra de Navegação
+       ========================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <a href="#inicio" class="brand-logo" aria-label="Voltar ao início">
+        <span class="brand-initials">Elsa & Maik</span>
+        <span class="brand-date">10 · 07 · 2027</span>
+      </a>
+
+      <!-- Botão de Ação Direto: Confirmar Presença -->
+      <div class="header-action">
+        <a href="#rsvp" class="btn btn-primary header-rsvp-btn">Confirmar Presença</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero-section" id="inicio">
+      <div class="hero-background">
+        <img src="assets/images/hero.jpg" alt="Elsa e Maik" fetchpriority="high">
+      </div>
+      <div class="hero-overlay"></div>
+
+      <div class="container hero-content">
+        <p class="hero-tagline">Celebrem o Amor Connosco</p>
+        <h1 class="hero-names">Elsa & Maik</h1>
+
+        <div class="hero-date-badge">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span class="dynamic-wedding-date">10 de Julho de 2027 · Ribeira de Pena</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#rsvp" class="btn btn-gold">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Confirmar Presença
+          </a>
+          <a href="#locais" class="btn btn-outline-white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            Ver Locais & GPS
+          </a>
+        </div>
+
+        <!-- Contador Regressivo -->
+        <div class="countdown-box" id="countdown-banner" aria-label="Contagem decrescente para o casamento">
+          <p class="countdown-title">Faltam Apenas</p>
+          <div class="countdown-grid">
+            <div class="countdown-item">
+              <span class="countdown-number" id="countdown-days">00</span>
+              <span class="countdown-label">Dias</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="countdown-hours">00</span>
+              <span class="countdown-label">Horas</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="countdown-minutes">00</span>
+              <span class="countdown-label">Minutos</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" id="countdown-seconds">00</span>
+              <span class="countdown-label">Segundos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Seção Boas-Vindas & O Casal
+         ========================================================================== -->
+    <section class="section" id="historia">
+      <div class="container">
+        <div class="welcome-grid">
+          <div class="welcome-image-wrapper reveal">
+            <img src="assets/images/story.jpg" alt="Elsa e Maik sorridentes" class="welcome-image">
+            <div class="welcome-image-frame"></div>
+          </div>
+
+          <div class="welcome-content reveal">
+            <span class="section-subtitle">O Início de Uma Nova História</span>
+            <h3>Bem-vindos ao Nosso Grande Dia!</h3>
+            <p>
+              É com imensa alegria e o coração repleto de amor que partilhamos convosco a chegada de um dos dias mais especiais e marcantes das nossas vidas.
+            </p>
+            <p>
+              Mais do que uma celebração, o nosso casamento é a concretização de um sonho e de uma caminhada que queremos viver ao lado da nossa família e dos amigos mais queridos.
+            </p>
+
+            <blockquote class="welcome-quote">
+              "O amor não consiste em olhar um para o outro, mas sim em olhar juntos na mesma direção."
+            </blockquote>
+
+            <p>
+              Neste site encontrarão todas as informações importantes: horários da cerimónia, navegação GPS para a quinta, confirmação de presença e um álbum especial para partilharmos as fotos de todos!
+            </p>
+
+            <div style="margin-top: 24px;">
+              <span class="script-font" style="font-size: 2.5rem; color: var(--primary);">Com todo o carinho,</span>
+              <p style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 600; color: var(--wine);">Elsa & Maik</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Locais do Casamento & Navegação GPS
+         ========================================================================== -->
+    <section class="section section-alt" id="locais">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Onde nos Vamos Encontrar</span>
+          <h2 class="section-title">Os Nossos Locais</h2>
+          <p class="section-description">
+            Preparem-se com antecedência. Criámos botões diretos para abrir a localização exata no vosso telemóvel no Google Maps, Waze ou Apple Maps.
+          </p>
+        </div>
+
+        <div class="venues-grid">
+          <!-- Card 1: Cerimónia Religiosa -->
+          <div class="venue-card reveal">
+            <div class="venue-image-container">
+              <img src="assets/images/church.webp" alt="Igreja Matriz de Ribeira de Pena">
+              <span class="venue-tag">Cerimónia</span>
+              <span class="venue-time-badge">14:00</span>
+            </div>
+            <div class="venue-body">
+              <h3 class="venue-title" id="church-venue-name">Igreja Matriz de Ribeira de Pena</h3>
+              <p class="venue-subtitle">Igreja do Divino Salvador</p>
+              <div class="venue-address">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Largo da Igreja, 4870-155 Ribeira de Pena, Vila Real</span>
+              </div>
+              <p class="venue-desc">
+                O local sagrado onde celebraremos a bênção do nosso matrimónio e trocaremos os nossos votos. Aconselhamos a chegada pelas 13h40 para acomodação tranquila.
+              </p>
+              <div class="venue-map-buttons">
+                <a href="https://www.google.com/maps/search/?api=1&query=Igreja+Matriz+de+Ribeira+de+Pena+Divino+Salvador" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                  Google Maps
+                </a>
+                <a href="https://waze.com/ul?q=Igreja+Matriz+de+Ribeira+de+Pena" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                  Abrir no Waze
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Copo de Água -->
+          <div class="venue-card reveal">
+            <div class="venue-image-container">
+              <img src="assets/images/quinta.jpg" alt="Quinta da Tojeira">
+              <span class="venue-tag">Copo de Água</span>
+              <span class="venue-time-badge">15:30</span>
+            </div>
+            <div class="venue-body">
+              <h3 class="venue-title" id="quinta-venue-name">Quinta da Tojeira</h3>
+              <p class="venue-subtitle">Casa da Tojeira · Arco de Baúlhe / Cabeceiras de Basto</p>
+              <div class="venue-address">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                <span>Casa da Tojeira, Arco de Baúlhe, Cabeceiras de Basto</span>
+              </div>
+              <p class="venue-desc">
+                Um espaço de sonho rodeado de vinhedos e jardins onde seremos recebidos com cocktails de boas-vindas, seguido de um magnífico jantar e festa pela noite dentro.
+              </p>
+              <div class="venue-map-buttons">
+                <a href="https://www.google.com/maps/place/Casa+da+Tojeira/@41.4810279,-8.1276283,12z/data=!4m9!3m8!1s0xd24c54dac86d60d:0x1e17023a39b06cb5!5m2!4m1!1i2!8m2!3d41.4810279!4d-7.975193!16s%2Fg%2F12hpn_9w8" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                  Google Maps
+                </a>
+                <a href="https://waze.com/ul?ll=41.4810279,-7.975193&navigate=yes" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg>
+                  Abrir no Waze
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Programação / Timeline do Dia
+         ========================================================================== -->
+    <section class="section" id="programacao">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Momento a Momento</span>
+          <h2 class="section-title">Programação do Dia</h2>
+          <p class="section-description">
+            Eis o itinerário que preparámos com todo o amor para desfrutarmos juntos de cada instante.
+          </p>
+        </div>
+
+        <div class="schedule-timeline reveal">
+          <ul class="timeline-list">
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-time">14:00</span>
+                <h4 class="timeline-title">Cerimónia Religiosa</h4>
+                <p class="timeline-desc">Igreja Matriz de Ribeira de Pena (Igreja do Divino Salvador)</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-time">15:30</span>
+                <h4 class="timeline-title">Chegada à Quinta & Welcome Drink</h4>
+                <p class="timeline-desc">Receção nos jardins da Quinta da Tojeira com aperitivos e música ao vivo</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-time">17:30</span>
+                <h4 class="timeline-title">Banquete de Casamento</h4>
+                <p class="timeline-desc">Jantar memorável e momentos de convívio entre família e amigos</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-time">21:30</span>
+                <h4 class="timeline-title">Corte do Bolo dos Noivos</h4>
+                <p class="timeline-desc">Brinde especial de champanhe e corte do bolo sob o céu estrelado</p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <span class="timeline-dot"></span>
+              <div class="timeline-content">
+                <span class="timeline-time">22:30</span>
+                <h4 class="timeline-title">Abertura da Pista & Baile</h4>
+                <p class="timeline-desc">A primeira dança dos noivos, bar aberto e muita festa pela noite dentro</p>
+              </div>
+            </li>
+          </ul>
+
+          <!-- Ações de Calendário -->
+          <div class="calendar-action-box">
+            <a href="#" id="btn-add-gcal" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              Adicionar ao Google Calendar
+            </a>
+            <button id="btn-add-ics" class="btn btn-secondary btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Descarregar Calendário (Apple / Outlook)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Álbum Colaborativo na Nuvem (com QR Code)
+         ========================================================================== -->
+    <section class="section album-section" id="album">
+      <div class="container">
+        <div class="album-card reveal">
+          <!-- Coluna QR Code -->
+          <div class="album-qr-wrapper">
+            <div class="album-qr-frame">
+              <img id="album-qr-image" src="" alt="QR Code do Álbum de Fotos">
+            </div>
+            <p class="qr-caption">Aponta a câmara do telemóvel para o QR Code</p>
+            <button id="album-qr-download" class="btn btn-secondary btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Descarregar QR Code para Imprimir
+            </button>
+          </div>
+
+          <!-- Coluna Informações -->
+          <div class="album-info">
+            <span class="section-subtitle">Álbum Colaborativo dos Convidados</span>
+            <h3>Partilhem as Vossas Memórias!</h3>
+            <p class="lead-text">Queremos ver o nosso casamento através do vosso olhar.</p>
+            <p>
+              Tiraram fotos divertidas, vídeos da dança ou momentos espontâneos durante a festa? Não deixem guardados no telemóvel! Podem enviá-los diretamente para o nosso álbum partilhado na nuvem.
+            </p>
+
+            <div class="album-features">
+              <div class="album-feature-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>100% Gratuito:</strong> Podem enviar fotos e vídeos sem compressão e com qualidade máxima.</span>
+              </div>
+              <div class="album-feature-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Simples e Rápido:</strong> Basta ler o código com a câmara ou clicar no botão abaixo.</span>
+              </div>
+              <div class="album-feature-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><strong>Disponível na Festa:</strong> Podem carregar no próprio dia ou com calma nos dias seguintes!</span>
+              </div>
+            </div>
+
+            <div class="album-action-buttons">
+              <a href="https://photos.app.goo.gl/pH5BWm46WgTFPPgk9" id="album-open-btn" class="btn btn-gold" target="_blank" rel="noopener">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Abrir Álbum na Nuvem & Carregar Fotos
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ==========================================================================
+         Confirmação de Presença (RSVP)
+         ========================================================================== -->
+    <section class="section" id="rsvp">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Contamos Convosco?</span>
+          <h2 class="section-title">Confirmação de Presença</h2>
+          <p class="section-description">
+            Agradecemos a vossa confirmação para organizarmos todos os pormenores com a quinta e o catering.
+          </p>
+        </div>
+
+        <div class="rsvp-card reveal">
+          <div class="rsvp-deadline-notice">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <span>Por favor, confirmem a vossa presença até 31 de Maio de 2027</span>
+          </div>
+
+          <form id="rsvp-form" novalidate>
+            <!-- Nome Completo -->
+            <div class="form-group">
+              <label class="form-label" for="guest_name">O Teu Nome Completo *</label>
+              <input type="text" id="guest_name" name="guest_name" class="form-control" placeholder="ex: Maria Silva ou João Santos" required>
+            </div>
+
+            <!-- Presença (Sim / Não) -->
+            <div class="form-group">
+              <label class="form-label">Estarás presente no nosso grande dia? *</label>
+              <div class="radio-options">
+                <label class="radio-card">
+                  <input type="radio" name="attendance" value="sim" checked>
+                  <span>Sim, estarei presente com muita alegria! 🎉</span>
+                </label>
+                <label class="radio-card">
+                  <input type="radio" name="attendance" value="nao">
+                  <span>Infelizmente não poderei comparecer 💔</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Dados de Contacto -->
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="guest_email">O Teu E-mail *</label>
+                <input type="email" id="guest_email" name="guest_email" class="form-control" placeholder="exemplo@email.com" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="guest_phone">Telemóvel</label>
+                <input type="tel" id="guest_phone" name="guest_phone" class="form-control" placeholder="912 345 678">
+              </div>
+            </div>
+
+            <!-- Detalhes de Acompanhantes e Dieta (Escondidos caso selecione "Não") -->
+            <div id="attending-details">
+              <!-- Seleção do Número de Acompanhantes -->
+              <div class="form-group">
+                <label class="form-label" for="companions">Número de Acompanhantes</label>
+                <select id="companions" name="companions" class="form-control">
+                  <option value="0">Vou sozinho(a)</option>
+                  <option value="1">+1 Acompanhante</option>
+                  <option value="2">+2 Acompanhantes</option>
+                  <option value="3">+3 Acompanhantes</option>
+                  <option value="4">+4 Acompanhantes</option>
+                  <option value="5">+5 Acompanhantes</option>
+                  <option value="6">+6 ou mais</option>
+                </select>
+              </div>
+
+              <!-- Container dinâmico com campos individuais gerados consoante a seleção -->
+              <div id="companion-inputs-container" class="companion-inputs-grid" style="display: none; margin-bottom: 24px;"></div>
+
+              <!-- Restrições Alimentares (Caixa de Texto Única) -->
+              <div class="form-group">
+                <label class="form-label" for="dietary_notes">Restrições Alimentares ou Alergias (Tu ou Acompanhantes)</label>
+                <textarea id="dietary_notes" name="dietary_notes" class="form-control" rows="3" placeholder="Se alguém tiver restrições, explica aqui quem e quantos são (ex: 1 menu vegetariano para a Maria, João tem alergia a marisco/frutos secos, etc.). Deixa em branco se não houver restrições."></textarea>
+              </div>
+
+              <!-- Sugestão de Música para a Festa -->
+              <div class="form-group">
+                <label class="form-label" for="song_request">Que música não pode faltar na pista de dança? 🎶</label>
+                <input type="text" id="song_request" name="song_request" class="form-control" placeholder="Nome da música e artista...">
+              </div>
+            </div>
+
+            <!-- Mensagem para os Noivos -->
+            <div class="form-group">
+              <label class="form-label" for="message">Mensagem com Votos para os Noivos (Opcional)</label>
+              <textarea id="message" name="message" class="form-control" rows="3" placeholder="Deixa aqui uma palavra de carinho..."></textarea>
+            </div>
+
+            <div class="form-submit-wrapper">
+              <button type="submit" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                Enviar Confirmação
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Perguntas Frequentes (FAQ)
+         ========================================================================== -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Esclarecimentos</span>
+          <h2 class="section-title">Perguntas Frequentes</h2>
+          <p class="section-description">Respostas rápidas às dúvidas mais comuns dos nossos convidados.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Até quando posso confirmar a minha presença?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Agradecemos que nos confirmem a presença até ao dia 31 de Maio de 2027, para que possamos confirmar a contagem de lugares e ementas junto da Quinta da Tojeira.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Existe estacionamento disponível na igreja e na quinta?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Sim! Junto à Igreja Matriz de Ribeira de Pena há espaço para estacionamento e, na Quinta da Tojeira, existe um amplo parque privativo e gratuito com vigilância para todos os convidados.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Posso levar crianças ou bebés?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Com certeza! Adoramos os mais pequeninos. Pedimos apenas que indiquem no formulário de confirmação de presença quantos são e as respetivas idades, para providenciarmos menus infantis e cadeirinhas de refeição adequadas.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>Como posso enviar as fotos que tirar durante a festa?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Temos uma secção dedicada chamada "Álbum de Fotos" com um QR Code. Basta apontar o telemóvel ao código (que também estará nas mesas) para carregar todas as vossas fotos e vídeos diretamente para o nosso álbum partilhado na nuvem sem perder qualidade!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Rodapé (Footer)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-names">Elsa & Maik</p>
+      <p class="footer-date">10 de Julho de 2027 · Ribeira de Pena & Quinta da Tojeira</p>
+      <p class="footer-quote">
+        "O melhor lugar do mundo é ao lado de quem nos faz felizes."
+      </p>
+      <div class="footer-bottom">
+        <p>Feito com todo o amor para celebrar a união da Elsa & Maik 💕</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Modal de Resposta RSVP
+       ========================================================================== -->
+  <div class="modal-overlay" id="rsvp-modal" role="dialog" aria-modal="true" aria-labelledby="rsvp-modal-title">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="rsvp-modal-close" aria-label="Fechar janela">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <h3 id="rsvp-modal-title" style="font-size: 1.8rem; margin-bottom: 16px; color: var(--primary);">Confirmação</h3>
+      <div id="rsvp-modal-text" style="color: var(--text-muted); font-size: 1rem; line-height: 1.6;"></div>
+      <div id="rsvp-modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- Scripts JavaScript -->
+  <script src="js/config.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/rsvp.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
