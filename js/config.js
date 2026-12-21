@@ -75,13 +75,18 @@ const WEDDING_CONFIG = {
 
   // Configuração de Confirmação de Presença (RSVP)
   rsvp: {
-    deadline: "Por favor confirme a sua presença até 31 de Maio de 2027",
+    deadline: "Por favor confirme a sua presença até 10 de Maio de 2027",
     // Chave do Web3Forms para receber emails automaticamente na caixa de correio da Elsa & Maik
     web3FormsAccessKey: "dba0bad6-39ea-40b8-9a39-2bd0fced9e5f", 
     // Email para onde vão as confirmações
     emailRecipient: "casamento.elsa.maik@gmail.com",
-    // Número para quem preferir confirmar diretamente via WhatsApp
-    whatsappNumber: "+351910000000",
+    // Número principal para fallback via WhatsApp
+    whatsappNumber: "+351939774595",
+    // Contactos dos noivos para confirmação direta
+    contacts: [
+      { name: "Elsa", phoneDisplay: "939 774 595", phoneRaw: "+351939774595" },
+      { name: "Maik", phoneDisplay: "935 022 971", phoneRaw: "+351935022971" }
+    ],
     whatsappDefaultMessage: "Olá Elsa e Maik! Gostaria de confirmar a minha presença no vosso casamento com muita alegria!"
   },
 
@@ -106,7 +111,7 @@ const WEDDING_CONFIG = {
   faqs: [
     {
       question: "Até quando devo confirmar a presença?",
-      answer: "Agradecemos que nos confirme a sua presença até ao dia 31 de Maio de 2027, para podermos fechar os pormenores com a quinta e o catering."
+      answer: "Agradecemos que nos confirme a sua presença até ao dia 10 de Maio de 2027, para podermos fechar os pormenores com a quinta e o catering."
     },
     {
       question: "Há estacionamento disponível nos locais?",

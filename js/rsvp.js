@@ -69,13 +69,22 @@ function initRSVP() {
     });
   }
 
+  function setCompanionInputsRequired(isRequired) {
+    if (!companionContainer) return;
+    companionContainer.querySelectorAll("input").forEach((inp) => {
+      inp.required = isRequired;
+    });
+  }
+
   // Mostra ou esconde campos adicionais (acompanhantes, menu) se o convidado confirmar ou recusar
   attendanceRadios.forEach(radio => {
     radio.addEventListener("change", (e) => {
       if (e.target.value === "nao") {
         if (attendingDetails) attendingDetails.style.display = "none";
+        setCompanionInputsRequired(false);
       } else {
         if (attendingDetails) attendingDetails.style.display = "block";
+        setCompanionInputsRequired(true);
       }
     });
   });
@@ -83,19 +92,43 @@ function initRSVP() {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
+    const selectedAttendance = form.querySelector('input[name="attendance"]:checked')?.value || "sim";
+    setCompanionInputsRequired(selectedAttendance === "sim");
+
+    // Validação dos campos obrigatórios antes do envio
+    if (!form.reportValidity()) {
+      return;
+    }
+
+    const formData = new FormData(form);
+    const guestName = (formData.get("guest_name") || "").trim();
+    const attendance = formData.get("attendance") || "sim";
+    const guestEmail = (formData.get("guest_email") || "").trim();
+    const guestPhone = (formData.get("guest_phone") || "").trim();
+    const companions = formData.get("companions") || "0";
+
+    if (!guestName) {
+      const nameInput = document.getElementById("guest_name");
+      nameInput?.setCustomValidity("Por favor, indica o teu nome completo.");
+      nameInput?.reportValidity();
+      nameInput?.setCustomValidity("");
+      return;
+    }
+
+    if (!guestEmail) {
+      const emailInput = document.getElementById("guest_email");
+      emailInput?.setCustomValidity("Por favor, indica um endereço de e-mail válido.");
+      emailInput?.reportValidity();
+      emailInput?.setCustomValidity("");
+      return;
+    }
+
     const submitBtn = form.querySelector('button[type="submit"]');
     const originalBtnText = submitBtn ? submitBtn.innerHTML : "Enviar";
     if (submitBtn) {
       submitBtn.disabled = true;
       submitBtn.innerHTML = `<span>A enviar confirmação...</span>`;
     }
-
-    const formData = new FormData(form);
-    const guestName = formData.get("guest_name") || "";
-    const attendance = formData.get("attendance") || "sim";
-    const guestEmail = formData.get("guest_email") || "";
-    const guestPhone = formData.get("guest_phone") || "";
-    const companions = formData.get("companions") || "0";
 
     // Recolhe a lista dinâmica de acompanhantes
     const companionList = [];
@@ -155,6 +188,8 @@ ${message}
 ================================================
 Enviado através do site oficial do casamento
     `.trim();
+
+    let sentSuccessfully = false;
 
     // 1. Envio principal via Web3Forms (chave oficial configurada)
     if (accessKey && accessKey !== "YOUR_ACCESS_KEY_HERE") {
@@ -248,6 +283,8 @@ Enviado através do site oficial do casamento
 
     if (sentSuccessfully) {
       form.reset();
+      renderCompanionInputs(0);
+      if (attendingDetails) attendingDetails.style.display = "block";
     }
   });
 
@@ -280,8 +317,21 @@ function showRSVPResult({ success, guestName, attendance, emailBody, recipientEm
     const whatsappMsg = encodeURIComponent(
       `Olá Elsa e Maik! Aqui é o/a ${guestName}. ${attendance === 'sim' ? 'Confirmo com muita alegria a minha presença no vosso casamento!' : 'Infelizmente não poderei estar presente.'}`
     );
-    const whatsappUrl = `https://wa.me/${config.rsvp?.whatsappNumber?.replace(/[^0-9]/g, '')}?text=${whatsappMsg}`;
+    const contacts = Array.isArray(config.rsvp?.contacts) && config.rsvp.contacts.length > 0
+      ? config.rsvp.contacts
+      : [{ name: "WhatsApp", phoneRaw: config.rsvp?.whatsappNumber || "+351939774595" }];
     const mailtoUrl = `mailto:${recipientEmail}?subject=${encodeURIComponent('RSVP Casamento: ' + guestName)}&body=${encodeURIComponent(emailBody)}`;
+    const whatsappIcon = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.173.451.745.968 1.205.667.593 1.229.778 1.402.865.173.087.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.044.073.044.419-.1.824z"/></svg>`;
+    const whatsappButtonsHtml = contacts.map((contact) => {
+      const cleanPhone = (contact.phoneRaw || "").replace(/[^0-9]/g, "");
+      const whatsappUrl = `https://wa.me/${cleanPhone}?text=${whatsappMsg}`;
+      const label = contact.name === "WhatsApp" ? "Confirmar por WhatsApp" : `WhatsApp ${contact.name}`;
+      return `
+          <a href="${whatsappUrl}" class="btn btn-secondary" target="_blank" rel="noopener">
+            ${whatsappIcon}
+            ${label}
+          </a>`;
+    }).join("");
 
     modalTitle.innerHTML = "✨ Confirmação Pronta a Enviar!";
     modalText.innerHTML = `
@@ -290,14 +340,11 @@ function showRSVPResult({ success, guestName, attendance, emailBody, recipientEm
     if (modalActions) {
       modalActions.innerHTML = `
         <div class="rsvp-fallback-buttons">
-          <a href="${mailtoUrl}" class="btn btn-primary" target="_blank">
+          <a href="${mailtoUrl}" class="btn btn-primary" target="_blank" rel="noopener">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             Enviar por E-mail
           </a>
-          <a href="${whatsappUrl}" class="btn btn-secondary" target="_blank">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.007c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.087-.179.181-.077.355.101.173.451.745.968 1.205.667.593 1.229.778 1.402.865.173.087.275.072.376-.044.101-.116.433-.506.549-.679.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.044.073.044.419-.1.824z"/></svg>
-            Confirmar por WhatsApp
-          </a>
+          ${whatsappButtonsHtml}
         </div>
       `;
     }
